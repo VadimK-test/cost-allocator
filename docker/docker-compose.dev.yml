@@ -1,0 +1,16 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: costalloc-db
+    environment:
+      POSTGRES_USER: costalloc
+      POSTGRES_PASSWORD: costalloc
+      POSTGRES_DB: costalloc
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+volumes:
+  pgdata:
